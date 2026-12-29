@@ -143,14 +143,17 @@ sudo docker compose -f compose.prod.yaml up -d --build
 ## 6. תיעוד מסירה ללקוח ולצוות (פרק 8 במדריך הפריסה)
 
 ### מה נמסר ללקוח
-- **כתובת האתר המאובטחת:** `https://<APP_DOMAIN>` (או כתובת ה-Render הפרוסה) — לעדכון מיד עם הפעלת שרת הייצור.
+- **כתובת האתר המאובטחת (Live HTTPS):** [https://buildcare-ai-aytay5ww3a-ew.a.run.app](https://buildcare-ai-aytay5ww3a-ew.a.run.app)
+  - בדיקת תקינות: [https://buildcare-ai-aytay5ww3a-ew.a.run.app/api/health](https://buildcare-ai-aytay5ww3a-ew.a.run.app/api/health)
+  - תיעוד Swagger: [https://buildcare-ai-aytay5ww3a-ew.a.run.app/docs](https://buildcare-ai-aytay5ww3a-ew.a.run.app/docs)
 - **הוראות כניסה והרשמה:** דיירים נרשמים עצמאית; מנהלי תפעול ונציגי ועד נרשמים עם `STAFF_SIGNUP_CODE` הנמסר בערוץ מאובטח נפרד (לעולם לא במסמך ציבורי).
 - **מדריך שימוש קצר:** עמוד ה-Wiki `מדריך למשתמש` (כולל צילומי מסך לכל תפקיד).
 - **אנשי קשר לתמיכה:** צוות BuildCare AI (מתן כרמל – PO, הלל אהרן גבאי – Scrum Master, דוד נאור, שמואל חיים לווין).
-- **מגבלות זמינות:** במסלול חינמי — Supabase עשוי להשהות פרויקט לאחר כשבוע ללא פעילות; Render Free מרדים שירות לאחר 15 דקות; בסביבת Azure for Students יש לעקוב אחר מגבלת הזיכוי השנתי.
+- **מגבלות זמינות:** השירות פועל בענן **Google Cloud Run (Starter Tier, אזור `europe-west1`)** עם הצפנת HTTPS מנוהלת (מקסימום instance אחד, Scale-to-Zero בעת חוסר פעילות — עלייה ראשונה לוקחת שניות בודדות). במסלול החינמי של Supabase מסד הנתונים עשוי להשהות פעילות לאחר כשבוע ללא שימוש.
 
 ### מה מתועד לצוות
-- **גרסה פרוסה:** `v1.1.0` (המשך ל-`v1.0.0` שנסגרה בספרינטים 1–3).
-- **שירותי הענן:** Azure VM (Ubuntu + Docker + Caddy) או Render.com + Supabase (PostgreSQL) + Google Gemini API.
+- **גרסה פרוסה:** `v1.1.0` (`AB#2011` — המשך ל-`v1.0.0` שנסגרה בספרינטים 1–3).
+- **מועד הפריסה:** 29/12/2026 (`buildcare-ai-00001-64s`, סטטוס `Ready: True`).
+- **שירותי הענן:** Google Cloud Run (`europe-west1`, שירות מאוחד המגיש את ה-React Static Bundle ואת ה-FastAPI `/api/*` מאותה כתובת HTTPS) + Supabase (PostgreSQL) + Google Gemini API. בנוסף שמורים במאגר מסלולי הפריסה החלופיים ל-Azure VM (`compose.prod.yaml` + Caddy) ול-Render.com (`render.yaml`).
 - **הוראות הפעלה, עדכון ושחזור:** מתועדות במסמך זה וב-[`README.md`](../README.md).
-- **הגדרות גיבוי ושחזור:** גיבוי סכמה ב-`supabase_schema.sql` וייצוא נתונים מ-Supabase לפני כל מיגרציה; כרכי `caddy_data` ו-`caddy_config` נשמרים בין הפעלות.
+- **הגדרות גיבוי ושחזור:** גיבוי סכמה ב-`supabase_schema.sql` וייצוא נתונים מ-Supabase לפני כל מיגרציה; שחזור גרסה ב-Cloud Run מתבצע באמצעות ניתוב תעבורה ל-revision קודם או פריסת תג Git קודם.

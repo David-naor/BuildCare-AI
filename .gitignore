@@ -3,9 +3,11 @@
 .env.*
 !.env.example
 
-# Personal AI tool overrides (DO NOT COMMIT)
+# Personal AI tool overrides & local cloud staging (DO NOT COMMIT)
 CLAUDE.local.md
 .claude/settings.local.json
+.firebaserc
+.cloudrun/
 
 # Python
 __pycache__/

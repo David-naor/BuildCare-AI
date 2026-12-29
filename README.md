@@ -79,7 +79,12 @@ docker compose up --build
 
 ## פריסה לסביבת ייצור (Production Deployment — שלב ו')
 
-המערכת תומכת בשני מסלולי פריסה בענן ללא תלות במחשב המפתח (פירוט מלא ב-[`docs/DEPLOYMENT.md`](./docs/DEPLOYMENT.md)):
+**כתובת המערכת הפרוסה (Live HTTPS — Google Cloud Run, `europe-west1`):**
+* **האפליקציה החיה:** [https://buildcare-ai-aytay5ww3a-ew.a.run.app](https://buildcare-ai-aytay5ww3a-ew.a.run.app)
+* **בדיקת תקינות (Health Check):** [https://buildcare-ai-aytay5ww3a-ew.a.run.app/api/health](https://buildcare-ai-aytay5ww3a-ew.a.run.app/api/health)
+* **תיעוד API (Swagger):** [https://buildcare-ai-aytay5ww3a-ew.a.run.app/docs](https://buildcare-ai-aytay5ww3a-ew.a.run.app/docs)
+
+המערכת תומכת גם בפריסה עצמאית נוספת בענן ללא תלות במחשב המפתח (פירוט מלא ב-[`docs/DEPLOYMENT.md`](./docs/DEPLOYMENT.md)):
 
 ### מסלול א' (מומלץ): שרת Ubuntu בענן (Azure for Students VM) עם `compose.prod.yaml` + Caddy
 רק הממשק הקדמי (`Caddy`) חשוף לשערי `80` ו-`443`; השירות האחורי (`backend:8000`) נגיש ברשת הפנימית בלבד והפניות עוברות בנתיב יחסי `/api/*`.
