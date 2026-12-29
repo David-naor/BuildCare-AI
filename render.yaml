@@ -27,16 +27,15 @@ services:
     name: buildcare-ai-frontend
     runtime: static
     rootDir: frontend
-    buildCommand: npm install --no-audit --no-fund && npm run build
+    buildCommand: npm install --no-audit --no-fund && VITE_API_URL="https://${BACKEND_HOST}" npm run build
     staticPublishPath: dist
     routes:
       - type: rewrite
         source: /*
         destination: /index.html
     envVars:
-      - key: VITE_API_URL
+      - key: BACKEND_HOST
         fromService:
           type: web
           name: buildcare-ai-backend
-          property: host
-          prefix: https://
+          envVarKey: RENDER_EXTERNAL_HOSTNAME
